@@ -1,0 +1,18 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: custom-k8s-app-ingress
+  namespace: default
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: custom-app.localtest.me
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: custom-k8s-app
+                port:
+                  number: 80
