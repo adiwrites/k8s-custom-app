@@ -1,0 +1,6 @@
+apiVersion: v2
+name: custom-k8s-app
+description: Minimal Helm chart for learning templating and releases
+type: application
+version: 0.1.0
+appVersion: "1.0"
