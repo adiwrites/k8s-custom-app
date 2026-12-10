@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ .Release.Name }}-app
+  name: {{ .Release.Name | default .Chart.Name }}-app
   labels:
     app: {{ .Chart.Name }}
 spec:
@@ -19,3 +19,9 @@ spec:
           image: "{{ .Values.imageRepository }}:{{ .Values.imageTag }}"
           ports:
             - containerPort: {{ .Values.containerPort }}
+          env:
+            - name: LAB_MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: {{ .Release.Name | default .Chart.Name }}-config
+                  key: LAB_MESSAGE

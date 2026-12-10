@@ -3,3 +3,4 @@ imageRepository: nginx
 imageTag: alpine
 containerPort: 80
 servicePort: 80
+labMessage: "hello-from-eks-configmap"
